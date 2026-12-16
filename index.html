@@ -1,23 +1,6 @@
 <!DOCTYPE html>
-<!-- This HTML file provides a simple example of a portfolio page. It contains a header, a few sections, and a few charts. -->
-<!-- It works with the three css files in this folder: example1.css, example2.css and example3.css. -->
-<!-- The HTML file defines the structure of the page, and the CSS files define how it looks. -->
-<!-- The CSS examples are all designed to work with this page. Try swapping them out on line 29 and see what happens. -->
-
-<!-- Take a look around and make your own copy to adapt for your own use. -->
-
-<!-- This is a comment -->
-<!-- Comments are not displayed in the browser -->
-<!-- They can be used to leave notes in the code -->
 
 <html> 
-    <!-- HTML is heirarchial: tags like this define elements on the page. 
-    Each tag does something different. For example:
-        - The <html> tag defines the whole document.
-        - The <h1> tag defines a large heading
-        - The <p> tag defines a paragraph
-        - Tags appear as an opening <div> and closing </div> pair
-    -->
 
 <head>    
     <!-- The head tag links to resources our page needs and defines information about it. Tags in the <head> aren't displayed on the page. -->
@@ -45,7 +28,7 @@
 <!-- The body tag contains the elements that visitors to our page will see. -->
     <h1 class="big" style="margin-bottom: 0px;"> <!-- We have added a class to the header called "big" which we can use to style it in the CSS -->
         <!-- This is a header, it is the largest text on the page -->
-        Hannah Lynn Salazar
+        Hannah Salazar
     </h1>
     <p style="margin-top: 0px; color: darkblue">
         <!-- we're setting the margin to 0px so the header and authour name are close together -->
@@ -63,10 +46,9 @@
         <div class="chart-description">
             <h2>Practical 1</h2>
 
-            <h3>Section 1: Country GDP Per Capita</h3>
+            <h3>Section 1: Pub Meal Pricing</h3>
             <p> <!-- This is a paragraph, it's the main way to display text on a web page -->
-                Below is a chart of GDP per capita of selected countries. It shows a stark difference of western vs non-western countries in terms of their GDP per capita.
-            </p>
+                Below is a depiction of how the price of a pub meal has changed over time.
         </div>
 
         <!-- This element will contain our vega-lite chart -->
@@ -76,9 +58,9 @@
 
         <section>
         <div class="chart-description">
-            <h3>Section 2: Real Country GDP Per Capita</h3>
+            <h3>Section 2: Country Unemployment</h3>
             <p>
-                Here is a chart on real GDP per capita for the same selected countries as above. The UK and the US have consistent growth, and we can see that the selected countries have had recent growth. China in particular has higher levels of growth since 2010.  .
+                Here is a chart of unemployment levels for 3 different countries.
             </p>
         </div>
 
@@ -86,9 +68,9 @@
     
         <section>
         <div class="chart-description">
-            <h3>Section 3: Country Gross Debt as a % of GDP </h3>
+            <h3>Section 3: Country GDP Growth </h3>
             <p> 
-                Put into some context, now we can see a country's gross dept as a % of its gdp. The US and UK as seen above, though have a higher amount of GDP per capita also have high gross debt as a % of their GDP.
+                Here, we can see GDP growth of selected nations within the UK.
             </p>
         </div>
 
@@ -106,34 +88,110 @@
 
          <figure id="Chart4"></figure>
 
+            <h3>Section 2: U.S. Health Expenditure 2000-2021 </h3>
+            <p>
+                Below is a chart of U.S. Health expenditures from 2000-2021.
+            <p>
+        
+         </div>
+
+          <figure id="Chart5"></figure>
+
     <section>
         <div class="chart-description">
             <h2>Practical 3</h2>
 
-            <h3>Section 1: US Stock Prices </h3>
-            <p> 
-              Below is a Chart tracking US stock prices in price to earnings ratios.
+            <p> For Californians, the American dream includes owning your own home. Housing shortages and affordability crises are putting that dream out of reach. 
+              
             </p>
+
+            <h3>Section 1: Rates of California Home Ownership </h3>
         </div>
 
-         <figure id="Chart5"></figure>     
-    <!-- Do you want to add more sections? -->
-        <!-- Try copying pasting the section above -->
-        <!-- You'll need to change the id of the figure "<figure id="Location2"... -->
-        <!-- ... and add a new variable for the graph spec in the script at the bottom of the page -->
+         <figure id="Chart6"></figure>
+         
+         <p> California homeownership rates have fluctuated between approximately 50% to 60%.
 
+        </div>
 
-    <!-- This is a script, it's a way to run JavaScript code on the page -->
+            <h3>Section 2: California Housing Inventory </h3>
+
+        <figure id="Chart7"></figure>
+        
+        <p> Active house listening have greatly fluctuated in the last 10 years. 
+
+        </p>
+        
+        </p> Homeownership rates have remained within consistent levels, but housing stock greatly increased from 2022 to 2026. Californians are not buying new homes despite more homes being available. To assist new homeowners, California should provide housing assistance to first time homeowners aspiring to buy.
+
+    <section>
+        <div class="chart-description">
+
+            <h2>Practical 4</h2>
+
+            <h3> Original Chart 
+               
+                <p> This is a chart originally published on KFF on where adults seek care when they are sick.
+
+                <img src="CC4_Original_Chart.png"
+            
+            </div>
+            
+            <h3> My Recreation of the Chart
+
+                <p> Below is my recreation of the chart using Vega-lite
+                
+                <figure id="Chart9"></figure>
+
+            </div>
+
+            <h3> My Improvement
+                <p> Below is my improvement of the chart using Vega-lite. I simplified the chart title and subtitle, added percentages to each bar, increased spacing for clarity, and made each bar even. I also made all the colors the same to make it easier to read.
+                
+                <figure id="Chart10"></figure>
+
+    <section>
+        <div class="chart-description">
+
+            <h2>Practical 5</h2>
+
+            <h3> API Task </h3>
+
+            <p>
+                Base URL: https://data360api.worldbank.org/data360/data
+
+                </p>
+
+                Elements to call data: I needed the Database ID, indicator for the series, and ref area for the data. The ISO3 code for Finalnd is FIN.
+
+                <p>
+            
+                Data Returned: JSON Data. I saw that it was one row per country indicator and was tidy. Each of the observations I saw had its own row with columns for the ISO3 code and time period. The numbers for percentages came back as string, so I needed to convert to numbers before using them in Vega-lite. 
+
+                Full URL: https://data360api.worldbank.org/data360/data?DATABASE_ID=WB_HCP&INDICATOR=WB_HCP_UISXGOVEXPIMF&REF_AREA=FIN
+            <div>
+
+            <figure id ="Chart11"></figure>
+
+            <div>
+
+            <h3> Scraper Task </h3>
+
+            <p>
+            Here is a link to my Google Colab python notebook where I conducted my analysis: https://colab.research.google.com/drive/1vKCe94REuapUML4MDPSiIEhIgv2VWteR?usp=sharing
+
+            <figure id="Chart12"></figure>
+
+            <p> I took the chart from a Wikipedia page from the World Health Organization. I found a table with main WHO Funders and made a bar chart. I renamed the columns to be clearer, dropped footnotes, transformed numbers in string to numbers, removed cells that didn't have values (i.e. some like Germany had nothing in their column), dropped rows that were redundant (total, share). Something interesting is that the total rows did not actually add up to the original value in the table, so that was another reason I removed, to avoid confusion and duplicativeness. </p>
+
     <script>
-        // This is a comment in JavaScript - it's a different language to HTML and CSS
-        // This is another comment.
 
-        let figure_1_spec = "wk1_chart1.json"; // We're storing the URL of the graph we want to display in a variable
+        let figure_1_spec = "chartArea3.json"; // We're storing the URL of the graph we want to display in a variable
         // You should have a spec for a graph in this same folder. Just specify its name here, e.g. let figure_1_spec = "chart1.json"
 
         vegaEmbed('#Chart1', figure_1_spec) // We're using the vegaEmbed function to put a graph in the element with id figure_1
         
-        let figure_2_spec = "wk1_chart2.json"; 
+        let figure_2_spec = "chartLine4.json"; 
 
         vegaEmbed('#Chart2', figure_2_spec)
         // Do you want to add more graphs?
@@ -142,7 +200,7 @@
         // let figure_2_spec = ...
         // vegaEmbed('#Location2', figure_2_spec)
 
-        let figure_3_spec = "https://raw.githubusercontent.com/EconomicsObservatory/datavis/refs/heads/main/newsletters/2025-07-18-the-debt-mountain/visualisation/fig1-g20-debt.json"
+        let figure_3_spec = "chartBar5.json"
 
         vegaEmbed('#Chart3', figure_3_spec)
 
@@ -150,9 +208,34 @@
 
         vegaEmbed('#Chart4', figure_4_spec)
 
-        let figure_5_spec = "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/pe_ratio_chart.json"
+        let figure_5_spec = "Health Data Vis.json"
 
         vegaEmbed('#Chart5', figure_5_spec)
+
+        let figure_6_spec = "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/CA%20Housing%20CC3.json"
+
+        vegaEmbed('#Chart6', figure_6_spec)
+
+        let figure_7_spec = "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/CA%20House%20Lists%20CC3.json"
+
+        vegaEmbed('#Chart7', figure_7_spec)
+
+        let figure_9_spec = "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/CC4%20My%20Recreation%20of%20Original.json"
+
+        vegaEmbed('#Chart9', figure_9_spec)
+
+        let figure_10_spec = "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/CC4_My_Improvement.json"
+
+        vegaEmbed('#Chart10', figure_10_spec)
+
+        let figure_11_spec = "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/visualization.vl%20(5).json"
+
+        vegaEmbed('#Chart11', figure_11_spec)
+
+        let figure_12_spec = "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/CC5Scrape.json"
+
+        vegaEmbed('#Chart12', figure_12_spec)
+
 
     </script>
 
