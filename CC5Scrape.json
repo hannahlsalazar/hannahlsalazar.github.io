@@ -1,0 +1,41 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Top contributors to WHO funding, 2020-2021",
+    "subtitle": "USD (in millions), by type of contribution. Source: Wikipedia (scraped)",
+    "anchor": "start"
+  },
+  "width": "container",
+  "height": 350,
+  "data": {
+    "url": "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/WHO_Contributions.csv",
+    "format": {"type": "csv"}
+  },
+  "mark": "bar",
+  "encoding": {
+    "y": {
+      "field": "Contributor",
+      "type": "nominal",
+      "sort": "-x",
+      "title": null
+    },
+    "x": {
+      "field": "USD (in millions)",
+      "type": "quantitative",
+      "aggregate": "sum",
+      "title": "US$ millions"
+    },
+    "color": {
+      "field": "Contribution Type",
+      "type": "nominal",
+      "title": "Contribution type",
+      "scale": {"scheme": "tableau20"}
+    },
+    "tooltip": [
+      {"field": "contributor", "type": "nominal"},
+      {"field": "contribution_type", "type": "nominal", "title": "Type"},
+      {"field": "usd_millions", "type": "quantitative", "title": "US$ millions"}
+    ]
+  },
+  "config": {}
+}
