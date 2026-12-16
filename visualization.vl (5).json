@@ -1,0 +1,47 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Finland",
+    "subtitle": "Education Expenditure % of Total Government Expenditure"
+  },
+  "width": "container",
+  "height": 300,
+  "data": {
+    "url": "https://data360api.worldbank.org/data360/data?DATABASE_ID=WB_HCP&INDICATOR=WB_HCP_UISXGOVEXPIMF&REF_AREA=FIN",
+    "format": {"type": "json", "property": "value"}
+  },
+  "transform": [
+    {"calculate": "toNumber(datum.OBS_VALUE)", "as": "value"},
+    {"calculate": "toNumber(datum.TIME_PERIOD)", "as": "year"},
+    {"filter": "isValid(datum.value) && isValid(datum.year)"}
+  ],
+  "mark": {
+    "type": "line",
+    "point": {"color": "darkorchid"},
+    "color": "darkorchid"
+  },
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "quantitative",
+      "title": "Year",
+      "axis": {"format": "d"}
+    },
+    "y": {
+      "field": "value",
+      "type": "quantitative",
+      "title": "Education % Expenditure",
+      "scale": {"zero": false}
+    },
+    "tooltip": [
+      {"field": "year", "type": "quantitative", "title": "Year"},
+      {
+        "field": "value",
+        "type": "quantitative",
+        "title": "Percent (%)",
+        "format": ".2f"
+      }
+    ]
+  },
+  "config": {}
+}
