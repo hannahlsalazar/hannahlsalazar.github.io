@@ -1,0 +1,121 @@
+:root {
+  --bg: #f8f7fb;
+  --ink: #1f1b3a;
+  --muted: #5f5a7d;
+  --line: #dcd9ea;
+  --navy: #2c3a82;
+  --purple: #4b2e83;
+  --plum: #6a2c70;
+  --accent: var(--purple);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  line-height: 1.65;
+}
+
+.wrap {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+.home {
+  display: inline-block;
+  margin-bottom: 2rem;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+.home:hover { color: var(--accent); border-color: var(--accent); }
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5rem;
+  color: var(--purple);
+}
+
+h2 {
+  font-size: 1.35rem;
+  margin: 2.5rem 0 0.5rem;
+  color: var(--navy);
+}
+
+.lede { font-size: 1.15rem; max-width: 38rem; margin: 0 0 2rem; }
+
+figure {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 0.75rem;
+  overflow-x: auto;
+}
+
+dl { margin: 0; }
+dt { font-weight: 600; margin-top: 1rem; color: var(--ink); }
+dd { margin: 0.15rem 0 0; }
+
+code, .url {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  background: #ebe8f5;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.3rem;
+}
+
+.url {
+  display: block;
+  padding: 0.75rem 1rem;
+  overflow-wrap: anywhere;
+  margin-top: 0.5rem;
+}
+
+a { color: var(--navy); }
+a:hover { color: var(--plum); }
+
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* ---- additions for the practicals page ---- */
+section { margin: 0 0 3.5rem; scroll-margin-top: 1rem; }
+section > h2 {
+  margin-top: 0;
+  padding-top: 1rem;
+  border-top: 2px solid var(--ink);
+}
+h3 { font-size: 1.1rem; margin: 2rem 0 0.25rem; color: var(--ink); }
+
+img {
+  max-width: 100%;
+  height: auto;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 0.75rem;
+}
+
+.jump {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 2.5rem;
+}
+.jump a {
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 600;
+}
+.jump a:hover { background: var(--purple); border-color: var(--purple); color: #fff; }

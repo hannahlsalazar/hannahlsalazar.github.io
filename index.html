@@ -1,244 +1,207 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hannah Salazar | PP434 Portfolio</title>
 
-<html> 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
 
-<head>    
-    <!-- The head tag links to resources our page needs and defines information about it. Tags in the <head> aren't displayed on the page. -->
+  <style>
+    :root {
+      --bg: #f8f7fb;          /* soft grey-lavender */
+      --ink: #1f1b3a;         /* deep midnight indigo */
+      --muted: #5f5a7d;
+      --line: #dcd9ea;
+      --navy: #2c3a82;        /* royal blue */
+      --purple: #4b2e83;      /* royal purple */
+      --plum: #6a2c70;        /* deep plum */
+      --burgundy: #7a2e4a;    /* muted wine */
+      --accent: var(--purple);
+      --accent-soft: #ebe8f5;
+    }
 
-    <!-- This is a link to a stylesheet which contains rules about how each element on the page should be defined-->
-    <!-- Try swapping to example3.css or another, and take a look at each example.css to see if you understand it-->
-    <link rel="stylesheet" type="text/css" href="index.css">
-    <title>Hannah Salazar's Website</title> <!-- The title displayed in the browser tab, not on the page itself -->
+    * { box-sizing: border-box; }
 
-    <!-- This is a link to the vega-lite packages which we're using to make graphs -->
-    <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+      line-height: 1.6;
+    }
 
-    <style>
-        /* CSS styles can be defined here, or in a separate CSS file */
-        #chartGrid {
-            display: flex;
-        }
-        
-    </style>
+    .wrap {
+      max-width: 52rem;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 4rem;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 8vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.75rem;
+      color: var(--purple);
+    }
+
+    .social {
+      display: flex;
+      gap: 1.25rem;
+      margin: 0 0 2.5rem;
+      font-size: 0.95rem;
+    }
+    .social a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line); }
+    .social a:hover { color: var(--accent); border-color: var(--accent); }
+
+    .intro {
+      font-size: 1.25rem;
+      max-width: 36rem;
+      margin: 0 0 3rem;
+    }
+
+    /* ---------- Navigation ---------- */
+    nav {
+      display: flex;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 2rem;
+    }
+
+    .menu { position: relative; }
+
+    .menu > button {
+      font: inherit;
+      font-weight: 600;
+      color: var(--ink);
+      background: transparent;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 0.5rem 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .menu > button:hover,
+    .menu > button[aria-expanded="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    /* per-menu colours */
+    .menu:nth-child(1) { --accent: var(--navy);   --accent-soft: #e6e9f6; }
+    .menu:nth-child(2) { --accent: var(--plum);   --accent-soft: #f1e6f2; }
+    .menu > button:focus-visible,
+    .panel a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .menu > button::after {
+      content: "";
+      width: 0.45rem;
+      height: 0.45rem;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(45deg) translateY(-2px);
+      transition: transform 0.15s;
+    }
+    .menu > button[aria-expanded="true"]::after {
+      transform: rotate(225deg) translateY(-2px);
+    }
+
+    .panel {
+      display: none;
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      left: 0;
+      min-width: 15rem;
+      background: #fff;
+      border: 2px solid var(--accent);
+      border-radius: 0.75rem;
+      padding: 0.5rem;
+      box-shadow: 4px 4px 0 var(--accent);
+      z-index: 10;
+    }
+    .panel.open { display: block; }
+
+    .panel a {
+      display: block;
+      padding: 0.55rem 0.75rem;
+      color: var(--ink);
+      text-decoration: none;
+      border-radius: 0.4rem;
+    }
+    .panel a:hover { background: var(--accent-soft); color: var(--accent); }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
 </head>
-
-<body> 
-<!-- The body tag contains the elements that visitors to our page will see. -->
-    <h1 class="big" style="margin-bottom: 0px;"> <!-- We have added a class to the header called "big" which we can use to style it in the CSS -->
-        <!-- This is a header, it is the largest text on the page -->
-        Hannah Salazar
-    </h1>
-    <p style="margin-top: 0px; color: darkblue">
-        <!-- we're setting the margin to 0px so the header and authour name are close together -->
-        Hannah Salazar | <a href="https://www.linkedin.com/in/hannahsalazar/">LinkedIn</a> | <a
-            href="https://www.github.com/hannahlsalazar">GitHub</a>
-    </p>
-    
-    <h3 class="small"> <!-- We have added a class to the header called "small" which we can use to style it in the CSS -->
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Hannah Salazar</h1>
+      <div class="social">
+        <a href="https://www.linkedin.com/in/hannahsalazar/">LinkedIn</a>
+        <a href="https://www.github.com/hannahlsalazar">GitHub</a>
+      </div>
+      <p class="intro">
         This is my first portfolio website for PP434. Here, I will show weekly coding practicals.
-    </h3>
+      </p>
+    </header>
 
-
-    <!-- We're organising the page into sections, with each section containing a chart, title and a description -->
-    <section>
-        <div class="chart-description">
-            <h2>Practical 1</h2>
-
-            <h3>Section 1: Pub Meal Pricing</h3>
-            <p> <!-- This is a paragraph, it's the main way to display text on a web page -->
-                Below is a depiction of how the price of a pub meal has changed over time.
+    <nav aria-label="Main">
+      <div class="menu">
+        <button type="button" aria-expanded="false" aria-controls="weekly-panel">Weekly Practicals</button>
+        <div class="panel" id="weekly-panel">
+          <a href="practicals.html#p1">Practical 1: Pub prices, unemployment, GDP</a>
+          <a href="practicals.html#p2">Practical 2: UK GDP, US health spending</a>
+          <a href="practicals.html#p3">Practical 3: California housing</a>
+          <a href="practicals.html#p4">Practical 4: Chart recreation</a>
+          <a href="practicals.html#p5">Practical 5: API and scraper</a>
         </div>
+      </div>
 
-        <!-- This element will contain our vega-lite chart -->
-        <figure id="Chart1"></figure> <!-- we give it an id so we can put a vega-lite graph here with VegaEmbed -->
-
-    </section>
-
-        <section>
-        <div class="chart-description">
-            <h3>Section 2: Country Unemployment</h3>
-            <p>
-                Here is a chart of unemployment levels for 3 different countries.
-            </p>
+      <div class="menu">
+        <button type="button" aria-expanded="false" aria-controls="project-panel">Final Project</button>
+        <div class="panel" id="project-panel">
+          <a href="final-project.html">Final Project</a>
         </div>
+      </div>
+    </nav>
+  </div>
 
-        <figure id="Chart2"></figure>
-    
-        <section>
-        <div class="chart-description">
-            <h3>Section 3: Country GDP Growth </h3>
-            <p> 
-                Here, we can see GDP growth of selected nations within the UK.
-            </p>
-        </div>
+  <script>
+    const buttons = document.querySelectorAll(".menu > button");
 
-        <figure id="Chart3"></figure> <!-- we give it an id so we can put a vega-lite graph here with VegaEmbed -->
+    function closeAll() {
+      buttons.forEach(b => {
+        b.setAttribute("aria-expanded", "false");
+        document.getElementById(b.getAttribute("aria-controls")).classList.remove("open");
+      });
+    }
 
-    <section>
-        <div class="chart-description">
-            <h2>Practical 2</h2>
+    buttons.forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.stopPropagation();
+        const wasOpen = btn.getAttribute("aria-expanded") === "true";
+        closeAll();                       // only one menu open at a time
+        if (!wasOpen) {
+          btn.setAttribute("aria-expanded", "true");
+          document.getElementById(btn.getAttribute("aria-controls")).classList.add("open");
+        }
+      });
+    });
 
-            <h3>Section 1: UK GDP 1942 - 2025 </h3>
-            <p> 
-                Below is a chart of UK GDP in Million £. You can see the steady increase in GDP, with a slight dip in 2020 during the COVID-19 pandemic.
-            </p>
-        </div>
-
-         <figure id="Chart4"></figure>
-
-            <h3>Section 2: U.S. Health Expenditure 2000-2021 </h3>
-            <p>
-                Below is a chart of U.S. Health expenditures from 2000-2021.
-            <p>
-        
-         </div>
-
-          <figure id="Chart5"></figure>
-
-    <section>
-        <div class="chart-description">
-            <h2>Practical 3</h2>
-
-            <p> For Californians, the American dream includes owning your own home. Housing shortages and affordability crises are putting that dream out of reach. 
-              
-            </p>
-
-            <h3>Section 1: Rates of California Home Ownership </h3>
-        </div>
-
-         <figure id="Chart6"></figure>
-         
-         <p> California homeownership rates have fluctuated between approximately 50% to 60%.
-
-        </div>
-
-            <h3>Section 2: California Housing Inventory </h3>
-
-        <figure id="Chart7"></figure>
-        
-        <p> Active house listening have greatly fluctuated in the last 10 years. 
-
-        </p>
-        
-        </p> Homeownership rates have remained within consistent levels, but housing stock greatly increased from 2022 to 2026. Californians are not buying new homes despite more homes being available. To assist new homeowners, California should provide housing assistance to first time homeowners aspiring to buy.
-
-    <section>
-        <div class="chart-description">
-
-            <h2>Practical 4</h2>
-
-            <h3> Original Chart 
-               
-                <p> This is a chart originally published on KFF on where adults seek care when they are sick.
-
-                <img src="CC4_Original_Chart.png"
-            
-            </div>
-            
-            <h3> My Recreation of the Chart
-
-                <p> Below is my recreation of the chart using Vega-lite
-                
-                <figure id="Chart9"></figure>
-
-            </div>
-
-            <h3> My Improvement
-                <p> Below is my improvement of the chart using Vega-lite. I simplified the chart title and subtitle, added percentages to each bar, increased spacing for clarity, and made each bar even. I also made all the colors the same to make it easier to read.
-                
-                <figure id="Chart10"></figure>
-
-    <section>
-        <div class="chart-description">
-
-            <h2>Practical 5</h2>
-
-            <h3> API Task </h3>
-
-            <p>
-                Base URL: https://data360api.worldbank.org/data360/data
-
-                </p>
-
-                Elements to call data: I needed the Database ID, indicator for the series, and ref area for the data. The ISO3 code for Finalnd is FIN.
-
-                <p>
-            
-                Data Returned: JSON Data. I saw that it was one row per country indicator and was tidy. Each of the observations I saw had its own row with columns for the ISO3 code and time period. The numbers for percentages came back as string, so I needed to convert to numbers before using them in Vega-lite. 
-
-                Full URL: https://data360api.worldbank.org/data360/data?DATABASE_ID=WB_HCP&INDICATOR=WB_HCP_UISXGOVEXPIMF&REF_AREA=FIN
-            <div>
-
-            <figure id ="Chart11"></figure>
-
-            <div>
-
-            <h3> Scraper Task </h3>
-
-            <p>
-            Here is a link to my Google Colab python notebook where I conducted my analysis: https://colab.research.google.com/drive/1vKCe94REuapUML4MDPSiIEhIgv2VWteR?usp=sharing
-
-            <figure id="Chart12"></figure>
-
-            <p> I took the chart from a Wikipedia page from the World Health Organization. I found a table with main WHO Funders and made a bar chart. I renamed the columns to be clearer, dropped footnotes, transformed numbers in string to numbers, removed cells that didn't have values (i.e. some like Germany had nothing in their column), dropped rows that were redundant (total, share). Something interesting is that the total rows did not actually add up to the original value in the table, so that was another reason I removed, to avoid confusion and duplicativeness. </p>
-
-    <script>
-
-        let figure_1_spec = "chartArea3.json"; // We're storing the URL of the graph we want to display in a variable
-        // You should have a spec for a graph in this same folder. Just specify its name here, e.g. let figure_1_spec = "chart1.json"
-
-        vegaEmbed('#Chart1', figure_1_spec) // We're using the vegaEmbed function to put a graph in the element with id figure_1
-        
-        let figure_2_spec = "chartLine4.json"; 
-
-        vegaEmbed('#Chart2', figure_2_spec)
-        // Do you want to add more graphs?
-        // try defining a new variable for figure_2_spec, adding VegaEmbed for Location2, and adding a new section in the HTML
-        // e.g. 
-        // let figure_2_spec = ...
-        // vegaEmbed('#Location2', figure_2_spec)
-
-        let figure_3_spec = "chartBar5.json"
-
-        vegaEmbed('#Chart3', figure_3_spec)
-
-        let figure_4_spec = "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/UK_GDP_Wk2.json"
-
-        vegaEmbed('#Chart4', figure_4_spec)
-
-        let figure_5_spec = "Health Data Vis.json"
-
-        vegaEmbed('#Chart5', figure_5_spec)
-
-        let figure_6_spec = "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/CA%20Housing%20CC3.json"
-
-        vegaEmbed('#Chart6', figure_6_spec)
-
-        let figure_7_spec = "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/CA%20House%20Lists%20CC3.json"
-
-        vegaEmbed('#Chart7', figure_7_spec)
-
-        let figure_9_spec = "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/CC4%20My%20Recreation%20of%20Original.json"
-
-        vegaEmbed('#Chart9', figure_9_spec)
-
-        let figure_10_spec = "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/CC4_My_Improvement.json"
-
-        vegaEmbed('#Chart10', figure_10_spec)
-
-        let figure_11_spec = "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/visualization.vl%20(5).json"
-
-        vegaEmbed('#Chart11', figure_11_spec)
-
-        let figure_12_spec = "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/CC5Scrape.json"
-
-        vegaEmbed('#Chart12', figure_12_spec)
-
-
-    </script>
-
+    document.addEventListener("click", closeAll);                          // click elsewhere closes
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeAll(); });
+  </script>
 </body>
-    
 </html>

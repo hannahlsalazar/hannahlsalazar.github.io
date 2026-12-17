@@ -1,67 +1,85 @@
-/* This is an example CSS file. If you include it in your portfolio, it'll provide some clean and basic styling */
-/* for your page. Feel free to experiment with the values, or copy them into a new file and use that instead. */
-
-/* These are comments in CSS. Comments don't do anything except explain your working to make code easier to understand. */
-
-
-body { /* We can style any HTML element by using its name - here we're styling the body */
-  /* We want text that uses a clean sans-serif font, is usually 16px big and close to black */
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: 16px;
-  color: #7b0068;
-  line-height: 1.6;
-  /* we want a white page, that's centered and not too wide */
-  background-color: #fff;
-  margin:0 auto;
-  max-width: 800px;
-  padding-top: 60px;
+:root {
+  --bg: #f8f7fb;
+  --ink: #1f1b3a;
+  --muted: #5f5a7d;
+  --line: #dcd9ea;
+  --navy: #2c3a82;
+  --purple: #4b2e83;
+  --plum: #6a2c70;
+  --accent: var(--purple);
 }
 
+* { box-sizing: border-box; }
 
-/* Headings */
-h1, h2, h3, h4, h5, h6 {
-  color: #d464d2;
-  margin-top: 20px;
-  margin-bottom: 16px;
-  font-weight: 600;
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  line-height: 1.65;
 }
 
-/* We want the headings to be a little bigger than the paragraph text */
-.big { /* This is the class we created in the HTML file, you can use it to style any element */
-  font-size: 3em;
+.wrap {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+.home {
+  display: inline-block;
+  margin-bottom: 2rem;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+}
+.home:hover { color: var(--accent); border-color: var(--accent); }
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5rem;
+  color: var(--purple);
 }
 
 h2 {
-  font-size: 1.75em;
+  font-size: 1.35rem;
+  margin: 2.5rem 0 0.5rem;
+  color: var(--navy);
 }
 
-.small {
-  font-size: 1.25em;
+.lede { font-size: 1.15rem; max-width: 38rem; margin: 0 0 2rem; }
+
+figure {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 0.75rem;
+  overflow-x: auto;
 }
 
-/* Paragraph */
-p {
-  margin-bottom: 1em;
-  font-weight: 300;
+dl { margin: 0; }
+dt { font-weight: 600; margin-top: 1rem; color: var(--ink); }
+dd { margin: 0.15rem 0 0; }
+
+code, .url {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  background: #ebe8f5;
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.3rem;
 }
 
-section {
-  margin-bottom: 2.5em;  /* We want a little more space between sections */
+.url {
+  display: block;
+  padding: 0.75rem 1rem;
+  overflow-wrap: anywhere;
+  margin-top: 0.5rem;
 }
 
-/* Links */
-/* We want the links to be a little more visible  and a different color */
-a {
-  color: #065f46;
-  text-decoration: none;
-}
+a { color: var(--navy); }
+a:hover { color: var(--plum); }
 
-a:hover {
-  text-decoration: underline;
-}
-  
-/* Images */
-img {
-  max-width: 100%;
-  height: auto;
-}
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
