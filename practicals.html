@@ -24,16 +24,18 @@
 
     <!-- Quick links to each practical on this page -->
     <ul class="jump">
-      <li><a href="#p1">Practical 1</a></li>
-      <li><a href="#p2">Practical 2</a></li>
-      <li><a href="#p3">Practical 3</a></li>
-      <li><a href="#p4">Practical 4</a></li>
-      <li><a href="#p5">Practical 5</a></li>
+      <li><a href="#p1">CC1</a></li>
+      <li><a href="#p2">CC2</a></li>
+      <li><a href="#p3">CC3</a></li>
+      <li><a href="#p4">CC4</a></li>
+      <li><a href="#p5">CC5</a></li>
+      <li><a href="#p6">CC6</a></li>
+      <li><a href="#p7">CC7</a></li>
     </ul>
 
     <!-- ================= PRACTICAL 1 ================= -->
     <section id="p1">
-      <h2>Practical 1</h2>
+      <h2>CC1.</h2>
 
       <h3>Section 1: Pub Meal Pricing</h3>
       <p>Below is a depiction of how the price of a pub meal has changed over time.</p>
@@ -50,7 +52,7 @@
 
     <!-- ================= PRACTICAL 2 ================= -->
     <section id="p2">
-      <h2>Practical 2</h2>
+      <h2>CC2.</h2>
 
       <h3>Section 1: UK GDP 1942 - 2025</h3>
       <p>Below is a chart of UK GDP in Million £. You can see the steady increase in GDP, with a slight dip in 2020 during the COVID-19 pandemic.</p>
@@ -63,7 +65,7 @@
 
     <!-- ================= PRACTICAL 3 ================= -->
     <section id="p3">
-      <h2>Practical 3</h2>
+      <h2>CC3.</h2>
 
       <p>For Californians, the American dream includes owning your own home. Housing shortages and affordability crises are putting that dream out of reach.</p>
 
@@ -80,7 +82,7 @@
 
     <!-- ================= PRACTICAL 4 ================= -->
     <section id="p4">
-      <h2>Practical 4</h2>
+      <h2>CC4.</h2>
 
       <h3>Original Chart</h3>
       <p>This is a chart originally published on KFF on where adults seek care when they are sick.</p>
@@ -98,7 +100,7 @@
 
     <!-- ================= PRACTICAL 5 ================= -->
     <section id="p5">
-      <h2>Practical 5</h2>
+      <h2>CC5.</h2>
 
       <h3>API Task</h3>
       <p><strong>Base URL:</strong> https://data360api.worldbank.org/data360/data</p>
@@ -115,8 +117,33 @@
       <p>Here is a link to my Google Colab python notebook where I conducted my analysis: <a href="https://colab.research.google.com/drive/1vKCe94REuapUML4MDPSiIEhIgv2VWteR?usp=sharing">Google Colab notebook</a></p>
 
       <figure id="Chart12"></figure>
+    </section>
 
-      <p>I took the chart from a Wikipedia page from the World Health Organization. I found a table with main WHO Funders and made a bar chart. I renamed the columns to be clearer, dropped footnotes, transformed numbers in string to numbers, removed cells that didn't have values (i.e. some like Germany had nothing in their column), dropped rows that were redundant (total, share). Something interesting is that the total rows did not actually add up to the original value in the table, so that was another reason I removed, to avoid confusion and duplicativeness.</p>
+    <!-- ================= PRACTICAL 6 ================= -->
+    <section id="p6">
+      <h2>CC6.</h2>
+      <h3> Loops - Devolution Dashboard</h3>
+      <p> See the Devolution Dashboard Link in the menu bar for this task.<p>
+    </section>
+
+    <!-- ================= PRACTICAL 7 ================= -->
+    <section id="p7">
+      <h2>CC7.</h2>
+      <h3>Coordinates Map</h3>
+      <p> This map shows coordinates for Secondary Schools and amount of students in each school in Wales.</p>
+      
+      <p> Data was accessed from DataMapWales <a href="https://datamap.gov.wales/layers/geonode:maintained_schools_wg">here</a> of school location datasets compiled from OS Addressbase, Address list of schools and the Pupil Level Annual School Census (PLASC). Claude was used for assistance in cleaning data and checking for accurary in coordinate information.</p>
+      
+      <figure id="Chart13"></figure>
+
+      <h3>Chloropleth Map</h3>
+      <p> This map shows distribution of rates of higher education degree attainment by council area in Wales. I was interested to visualise any connection to secondary school concentration above with location of higher education attainment.</p>
+
+      <p> Data was accessed from The Growth Lab's map data repository.</p>
+      <figure id="Chart14"></figure>
+
+      <p> My Google Colab notebook for this analysis can be found <a href="https://colab.research.google.com/drive/1v6sHHrA6T8q2GdlwPDYlU71kptXKr_dT?usp=sharing">here</a>.</p>
+   
     </section>
   </div>
 
@@ -155,6 +182,12 @@
 
     let figure_12_spec = "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/CC5Scrape.json";
     vegaEmbed('#Chart12', figure_12_spec);
+
+    let figure_13_spec = "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/wales_secondary_schools%20(2).json";
+    vegaEmbed('#Chart13', figure_13_spec);
+
+    let figure_14_spec = "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/wales_degree_level%20(1).json";
+    vegaEmbed('#Chart14', figure_14_spec);
   </script>
 </body>
 </html>
