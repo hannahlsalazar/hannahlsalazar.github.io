@@ -85,7 +85,7 @@
       <h2>CC4.</h2>
 
       <h3>Original Chart</h3>
-      <p>This is a chart originally published on KFF on where adults seek care when they are sick.</p>
+      <p>This is a chart originally published on KFF <a href="https://www.kff.org/health-costs/americans-challenges-with-health-care-costs/">KFF</a> on where adults seek care when they are sick.</p>
       <!-- Your file in the Explorer is named "CC4 Original Chart.png" (with spaces), so %20 stands for a space -->
       <img src="CC4%20Original%20Chart.png" alt="Original KFF chart on where adults seek care when they are sick">
 
@@ -114,7 +114,7 @@
       <figure id="Chart11"></figure>
 
       <h3>Scraper Task</h3>
-      <p>Here is a link to my Google Colab python notebook where I conducted my analysis: <a href="https://colab.research.google.com/drive/1vKCe94REuapUML4MDPSiIEhIgv2VWteR?usp=sharing">Google Colab notebook</a></p>
+      <p>I scraped a table on Financing and Partnerships from the World Health Organization's Wikipedia Page <a href="https://en.wikipedia.org/wiki/World_Health_Organization#Financing_and_partnerships">Wikipedia Page</a>. Here is a link to my Google Colab python notebook where I conducted my analysis: <a href="https://colab.research.google.com/drive/1vKCe94REuapUML4MDPSiIEhIgv2VWteR?usp=sharing">Google Colab notebook</a></p>
 
       <figure id="Chart12"></figure>
     </section>
@@ -136,7 +136,7 @@
       
       <figure id="Chart13"></figure>
 
-      <h3>Chloropleth Map</h3>
+      <h3>Choropleth Map</h3>
       <p> This map shows distribution of rates of higher education degree attainment by council area in Wales. I was interested to visualise any connection to secondary school concentration above with location of higher education attainment.</p>
 
       <p> Data was accessed from The Growth Lab's map data repository.</p>
@@ -148,8 +148,12 @@
     <!-- ================= PRACTICAL 8 ================= -->
     <section id="p8">
       <h2>CC8.</h2>
-      <h3>Big Data</h3>
-      <p>Details will go here.</p>
+      <h3>Price of a Guinness in the UK by Region</h3>
+      <figure id="Chart15"></figure>
+
+      <h3>Price Range of a Guinness in the UK 2017 - 2026</h3>
+      <figure id="Chart16"></figure>
+
     </section>
 
     <!-- ================= PRACTICAL 9 ================= -->
@@ -208,6 +212,12 @@
 
     let figure_14_spec = "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/wales_degree_level%20(1).json";
     vegaEmbed('#Chart14', figure_14_spec);
+
+    let figure_15_spec = "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/guinness_map.json";
+    vegaEmbed('#Chart15', figure_15_spec);
+
+    let figure_16_spec = "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/guinness_price_range_uk.json";
+    vegaEmbed('#Chart16', figure_16_spec);
   </script>
 </body>
 </html>
