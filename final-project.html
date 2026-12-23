@@ -29,7 +29,7 @@
       <h2>Analysis of Prescription Drug Spending</h2>
       <figure id="FinalChart1"></figure>
 
-      <p> To first eplore and understand spending, I looked at data from the Agency for Healthcare Research and Quality (AHRQ) Medical Expenditure Panel Household Component Survey (MEPS-HC). Here, I visualize the patterns of household expenditures and purchases. For nearly all therapeutic types, purchasing has remained relatively steady, but expenditures have drastically increased. I have also marked COVID-19 in 2020, but note that it does not appear to play a significant role in the overall trends observed.</p>
+      <p> To first explore and understand spending, I looked at data from the Agency for Healthcare Research and Quality (AHRQ) Medical Expenditure Panel Household Component Survey (MEPS-HC). Here, I visualize the patterns of household expenditures and purchases and adjusted for inflation, set in 2024 USD. For nearly all therapeutic types, purchasing has remained relatively steady, but expenditures have drastically increased. I have also marked COVID-19 in 2020, but note that it does not appear to play a significant role in the overall trends observed.</p>
 
     <!-- ================= Part 2: Usage ================= -->  
      <h2>Analysis of Prescription Drug Usage</h2></p>
@@ -50,8 +50,11 @@
     <!-- vegaEmbed('#FinalChart1', "my_final_spec.json"); -->
   </div>
   <script>
-    let final_chart_1_spec = "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/AHRQ_MEPSHC_EXPPURCH.json";
+    let final_chart_1_spec = "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/Chart_Expen_Purch.json";
     vegaEmbed('#FinalChart1', final_chart_1_spec);
+
+    let final_chart_2_spec = "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/Chart_Purch_Counts.json";
+    vegaEmbed('#FinalChart2', final_chart_2_spec);
   </script>
 </body>
 </html>
