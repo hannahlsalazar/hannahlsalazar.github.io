@@ -27,6 +27,8 @@
     <!-- ================= Part 1: Spending ================= -->
     <section>
       <h2>Analysis of Prescription Drug Spending</h2>
+      <figure id="FinalChart0"></figure>
+      
       <figure id="FinalChart1"></figure>
 
       <p> To first explore and understand spending, I looked at data from the Agency for Healthcare Research and Quality (AHRQ) Medical Expenditure Panel Household Component Survey (MEPS-HC). Here, I visualize the patterns of household expenditures and purchases and adjusted for inflation, set in 2024 USD. For nearly all therapeutic types, purchasing has remained relatively steady, but expenditures have drastically increased. I have also marked COVID-19 in 2020, but note that it does not appear to play a significant role in the overall trends observed.</p>
@@ -43,15 +45,18 @@
 
      <!-- ================= Data & Approach ================= -->
       <h2>Data & Approach</h2>
-      <p>This project uses publicly available data on prescription drug spending and usage in the United States via the Federal Reserve Bank of St. Louis (FRED), Agency for Healthcare Research and Quality (AHRQ) Medical Expenditure Panel Household Component Survey (MEPS-HC), Centers for Disease Control and Prevention (CDC), and Centers for Medicare and Medicaid Services (CMS).</p>
+      <p>This project uses publicly available data on prescription drug and pharmaceutical spending and usage in the United States via the Organisation for Economic Co-operation and Development (OECD), Agency for Healthcare Research and Quality (AHRQ) Medical Expenditure Panel Household Component Survey (MEPS-HC), Centers for Disease Control and Prevention (CDC), and Centers for Medicare and Medicaid Services (CMS).</p>
     </section>
 
 
 
-    <!-- and add one line in the script below: -->
-    <!-- vegaEmbed('#FinalChart1', "my_final_spec.json"); -->
+    <!-- Below are my project visualisations: -->
+  
   </div>
   <script>
+    let final_chart_0_spec = "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/OECD_2024_SPEND.json";
+    vegaEmbed('#FinalChart0', final_chart_0_spec);
+    
     let final_chart_1_spec = "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/Chart_Expen_Purch.json";
     vegaEmbed('#FinalChart1', final_chart_1_spec);
 
