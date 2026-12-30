@@ -22,7 +22,7 @@
 
     <h1>Final Project: Does America Have a Pill Problem? Visualising Prescription Drug Use in the United States</h1> 
     
-    <p class="lede">Roughly half of Americans take at least one prescription drug in a given month. I was interested to visualise spending and usage trends and consider how this might indicate broader issues around long term prescription drug use. </p>
+    <p class="lede">Roughly half of Americans take at least one prescription drug in a given month. I was interested to visualise spending and usage trends across the country and states. </p>
     
     <!-- ================= Part 1: Spending ================= -->
     <section>
@@ -39,9 +39,11 @@
 
      <figure id="FinalChart3"></figure>
 
+     <figure id="FinalChart4"></figure>
+
     <!-- ================= Part 3: Analysis and Implications ================= -->
      <h2>Analysis and Implications for Future Work </h2>
-     <figure id="FinalChart4"></figure>
+     <figure id="FinalChart5"></figure>
 
      <!-- ================= Data & Approach ================= -->
       <h2>Data & Approach</h2>
@@ -65,6 +67,13 @@
 
     let final_chart_3_spec = "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/map_per_enrollee.json";
     vegaEmbed('#FinalChart3', final_chart_3_spec);
+
+    let final_chart_4_spec = "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/MEDICARE_PART_D_USAGE.json";
+    vegaEmbed('#FinalChart4', final_chart_4_spec);
+
+    let final_chart_5_spec = "https://raw.githubusercontent.com/hannahlsalazar/hannahlsalazar.github.io/refs/heads/main/MEDICARE_STATE_BUBBLE.json";
+    vegaEmbed('#FinalChart5', final_chart_5_spec);
+
   </script>
 </body>
 </html>
