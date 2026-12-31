@@ -20,28 +20,51 @@
   <div class="wrap">
     <a class="home" href="index.html">&larr; Home</a>
 
-    <h1>Final Project: Does America Have a Pill Problem? Visualising Prescription Drug Use in the United States</h1> 
+    <h1>Does America Have a Pill Problem? Visualising Prescription Drug Use and Costs in the United States</h1> 
     
-    <p class="lede">Roughly half of Americans take at least one prescription drug in a given month. I was interested to visualise spending and usage trends across the country and states. </p>
+    <img src="Prescription_Photo.png" alt="Prescription Drug Photo">
+
+    <p class="lede">The United States struggles with high nationwide spending on prescription drugs. Prescription drugs are medications that can legally be dispensed with a valid order from a licensed healthcare practitioner. I was interested to visualise where spending is coming from: are patients using more prescription medications, or are costs of drugs themselves increasing? 
+
+I conducted an exploratory analysis of broad expenditure and purchasing trends from the U.S. Department of Health and Human Services (HHS) Agency for Healthcare Research and Quality (AHRQ), and state level analysis of Medicare and Medicaid utilization trends from the Centers for Medicare and Medicaid Services (CMS). 
+ </p>
     
     <!-- ================= Part 1: Spending ================= -->
-    <section>
+    <section id="spending">
       <h2>Analysis of Prescription Drug Spending</h2>
+
+      <p> Setting the scene, I explored the difference in pharmaceutical spending between the United States and other OECD countries in 2024. The U.S. spends 30% more per person than the next highest country, Germany, and far outspends per person in comparison.
+</p>
       <figure id="FinalChart0"></figure>
+
+      <p> What was making up these higher costs? Was the U.S. simply spending more, or using more? The AHRQ Medical Expenditure Panel Survey ascertains patterns of national household expenditures (in millions $) vs purchases (in thousands) adjusted for inflation in 2024 USD. For nearly all therapeutic types, purchasing has remained relatively steady, but expenditures have drastically increased. Antineoplastics (anti cancer) and metabolic agents (diabetes and weight management) were some of the top contributors to usage and expenditure increases.
+</p>
       
       <figure id="FinalChart1"></figure>
 
       <p> To first explore and understand spending, I looked at data from the Agency for Healthcare Research and Quality (AHRQ) Medical Expenditure Panel Household Component Survey (MEPS-HC). Here, I visualize the patterns of household expenditures and purchases and adjusted for inflation, set in 2024 USD. For nearly all therapeutic types, purchasing has remained relatively steady, but expenditures have drastically increased. I have also marked COVID-19 in 2020, but note that it does not appear to play a significant role in the overall trends observed.</p>
 
-    <!-- ================= Part 2: Usage ================= -->  
+    <!-- ================= Part 2: Usage ================= --> 
+    <section id="usage">
      <h2>Analysis of Prescription Drug Usage</h2></p>
+
+     <p> This initial exploration saw trends towards increasing costs/prices, but usage trends needed to be explored more.</p>
+
+     <p> I isolated purchasing trends by household within a 95% confidence band.</p>
      <figure id="FinalChart2"></figure>
+
+     <p> The MEPS is a more broad survey of health expenditure information. I then looked to state by state data to see any differing trends by states. I looked at Medicaid, the federal-state program to provide free or low-cost health coverage to individuals with limited income and resources to see state level trends of prescription fills. The slider of data from 2020 to 2024 sees an interesting trend of decrease in fills from 2021 - 2023, and bounce to 2020 levels in 2024. This difference is likely due to increased enrollment in Medicaid during the COVID-19 pandemic, and decrease during Medicaid unwinding following the end of the Public Health Emergency Declaration in 2023. I thought of 2021 - 2023 as a shock period, where 2024 indicates relatively stable fills per enrollee compared to 2020, which is similar to what the MEPS data indicates.</p>
 
      <figure id="FinalChart3"></figure>
 
+     <p> Next, I looked at the state by state trends for Medicare Part D. Medicare is the federal health program for individuals 65 and over and under 65 with long-term disability. Prescription drug coverage in Medicare is administered under Part D. This looks at the average number of 30-day fills for each Part D utilizer. This slider data from 2020 - 2024 showed a consistent trend in increasing the number of prescription fills per utilizer. It’s important to note here that average fills per utilizer are used to not misrepresent state utilization. California for example, has 5.3 million users, but 54 average fills, while a state like Indiana has 1 million users, but higher average fills of 65.5, showing higher density. </p>
+
      <figure id="FinalChart4"></figure>
 
+     <p> This exploration showed relatively stable, with slight increases across years of prescription drug usage and purchasing, but an increase in expenditures. This might suggest costs per prescription drug are increasing at a higher level, especially for certain therapeutics. The visualisation also indicates an interesting regional divide to explore if certain regions are disproportionately using and spending on prescriptions.</p>
+
     <!-- ================= Part 3: Analysis and Implications ================= -->
+     <section id="analysis">
      <h2>Analysis and Implications for Future Work </h2>
      <figure id="FinalChart5"></figure>
 
