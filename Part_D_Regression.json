@@ -1,0 +1,416 @@
+{
+  "config": {"view": {"continuousWidth": 300, "continuousHeight": 300}},
+  "layer": [
+    {
+      "mark": {"type": "circle", "color": "#6a2c70", "size": 60},
+      "encoding": {
+        "tooltip": [
+          {"field": "state", "title": "State", "type": "nominal"},
+          {
+            "field": "Average fills per utilizer",
+            "format": ".1f",
+            "title": "Fills",
+            "type": "quantitative"
+          },
+          {
+            "field": "Average gross drug cost per utilizer",
+            "format": "$,.2f",
+            "title": "Cost",
+            "type": "quantitative"
+          }
+        ],
+        "x": {
+          "field": "Average fills per utilizer",
+          "scale": {"zero": false},
+          "title": "Average Drug Fills per Utilizer",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "Average gross drug cost per utilizer",
+          "scale": {"zero": false},
+          "title": "Average Gross Drug Cost per Utilizer (in Dollars)",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "mark": {"type": "line", "color": "#c8102e", "strokeWidth": 2.5},
+      "encoding": {
+        "x": {"field": "Average fills per utilizer", "type": "quantitative"},
+        "y": {"field": "predicted", "type": "quantitative"}
+      }
+    }
+  ],
+  "data": {"name": "data-894b8aabec6c795816f2725cc8343098"},
+  "height": 280,
+  "title": {
+    "text": "Average Medicare Part D Gross Drug Cost per Utilizer by State",
+    "subtitle": [
+      "Source: Centers for Medicare and Medicaid Services (CMS) CMS Program Statistics-Medicare Part D, 2020-2024"
+    ],
+    "subtitleColor": "#666"
+  },
+  "width": 400,
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+  "datasets": {
+    "data-894b8aabec6c795816f2725cc8343098": [
+      {
+        "state": "AK",
+        "years": 5,
+        "Average fills per utilizer": 51.196,
+        "Average gross drug cost per utilizer": 5726.8,
+        "predicted": 4339.899391409556
+      },
+      {
+        "state": "AL",
+        "years": 5,
+        "Average fills per utilizer": 66.452,
+        "Average gross drug cost per utilizer": 5584,
+        "predicted": 5574.572702848929
+      },
+      {
+        "state": "AR",
+        "years": 5,
+        "Average fills per utilizer": 62.158,
+        "Average gross drug cost per utilizer": 4613.6,
+        "predicted": 5227.057810392147
+      },
+      {
+        "state": "AZ",
+        "years": 5,
+        "Average fills per utilizer": 51.836,
+        "Average gross drug cost per utilizer": 4187,
+        "predicted": 4391.694810872142
+      },
+      {
+        "state": "CA",
+        "years": 5,
+        "Average fills per utilizer": 53.354,
+        "Average gross drug cost per utilizer": 4622.8,
+        "predicted": 4514.54707140996
+      },
+      {
+        "state": "CO",
+        "years": 5,
+        "Average fills per utilizer": 49.164,
+        "Average gross drug cost per utilizer": 4151.4,
+        "predicted": 4175.448934615848
+      },
+      {
+        "state": "CT",
+        "years": 5,
+        "Average fills per utilizer": 56.538,
+        "Average gross drug cost per utilizer": 5999.2,
+        "predicted": 4772.229283236321
+      },
+      {
+        "state": "DC",
+        "years": 5,
+        "Average fills per utilizer": 52.602,
+        "Average gross drug cost per utilizer": 6991.2,
+        "predicted": 4453.687453541423
+      },
+      {
+        "state": "DE",
+        "years": 5,
+        "Average fills per utilizer": 56.386,
+        "Average gross drug cost per utilizer": 5317,
+        "predicted": 4759.927871113958
+      },
+      {
+        "state": "FL",
+        "years": 5,
+        "Average fills per utilizer": 59.394000000000005,
+        "Average gross drug cost per utilizer": 4670.6,
+        "predicted": 5003.366342588109
+      },
+      {
+        "state": "GA",
+        "years": 5,
+        "Average fills per utilizer": 61.86,
+        "Average gross drug cost per utilizer": 5431.4,
+        "predicted": 5202.940568204881
+      },
+      {
+        "state": "HI",
+        "years": 5,
+        "Average fills per utilizer": 45.844,
+        "Average gross drug cost per utilizer": 4386.2,
+        "predicted": 3906.760196153688
+      },
+      {
+        "state": "IA",
+        "years": 5,
+        "Average fills per utilizer": 58.724000000000004,
+        "Average gross drug cost per utilizer": 4263,
+        "predicted": 4949.143012838214
+      },
+      {
+        "state": "ID",
+        "years": 5,
+        "Average fills per utilizer": 52.94,
+        "Average gross drug cost per utilizer": 4234,
+        "predicted": 4481.041909445101
+      },
+      {
+        "state": "IL",
+        "years": 5,
+        "Average fills per utilizer": 57.632000000000005,
+        "Average gross drug cost per utilizer": 4700.2,
+        "predicted": 4860.767078380179
+      },
+      {
+        "state": "IN",
+        "years": 5,
+        "Average fills per utilizer": 63.001999999999995,
+        "Average gross drug cost per utilizer": 5266.8,
+        "predicted": 5295.363019808431
+      },
+      {
+        "state": "KS",
+        "years": 5,
+        "Average fills per utilizer": 59.038,
+        "Average gross drug cost per utilizer": 4378,
+        "predicted": 4974.555140512045
+      },
+      {
+        "state": "KY",
+        "years": 5,
+        "Average fills per utilizer": 67.642,
+        "Average gross drug cost per utilizer": 5584.6,
+        "predicted": 5670.8798109121735
+      },
+      {
+        "state": "LA",
+        "years": 5,
+        "Average fills per utilizer": 64.902,
+        "Average gross drug cost per utilizer": 5512,
+        "predicted": 5449.130671337981
+      },
+      {
+        "state": "MA",
+        "years": 5,
+        "Average fills per utilizer": 56.702,
+        "Average gross drug cost per utilizer": 5416.6,
+        "predicted": 4785.501859473609
+      },
+      {
+        "state": "MD",
+        "years": 5,
+        "Average fills per utilizer": 55.279999999999994,
+        "Average gross drug cost per utilizer": 5154.2,
+        "predicted": 4670.418911855178
+      },
+      {
+        "state": "ME",
+        "years": 5,
+        "Average fills per utilizer": 53.92,
+        "Average gross drug cost per utilizer": 4894.8,
+        "predicted": 4560.3536454971845
+      },
+      {
+        "state": "MI",
+        "years": 5,
+        "Average fills per utilizer": 57.08200000000001,
+        "Average gross drug cost per utilizer": 4839.8,
+        "predicted": 4816.25538977952
+      },
+      {
+        "state": "MN",
+        "years": 5,
+        "Average fills per utilizer": 53.884,
+        "Average gross drug cost per utilizer": 3910.4,
+        "predicted": 4557.440153152414
+      },
+      {
+        "state": "MO",
+        "years": 5,
+        "Average fills per utilizer": 62.38399999999999,
+        "Average gross drug cost per utilizer": 4947.8,
+        "predicted": 5245.348067889872
+      },
+      {
+        "state": "MS",
+        "years": 5,
+        "Average fills per utilizer": 65.988,
+        "Average gross drug cost per utilizer": 5427.4,
+        "predicted": 5537.021023738555
+      },
+      {
+        "state": "MT",
+        "years": 5,
+        "Average fills per utilizer": 52.129999999999995,
+        "Average gross drug cost per utilizer": 3901.8,
+        "predicted": 4415.488331687766
+      },
+      {
+        "state": "NC",
+        "years": 5,
+        "Average fills per utilizer": 60.366,
+        "Average gross drug cost per utilizer": 5267.4,
+        "predicted": 5082.030635896909
+      },
+      {
+        "state": "ND",
+        "years": 5,
+        "Average fills per utilizer": 58.072,
+        "Average gross drug cost per utilizer": 3931.2,
+        "predicted": 4896.376429260706
+      },
+      {
+        "state": "NE",
+        "years": 5,
+        "Average fills per utilizer": 59.129999999999995,
+        "Average gross drug cost per utilizer": 4603.8,
+        "predicted": 4982.0007320597915
+      },
+      {
+        "state": "NH",
+        "years": 5,
+        "Average fills per utilizer": 52.69199999999999,
+        "Average gross drug cost per utilizer": 4345.6,
+        "predicted": 4460.971184403348
+      },
+      {
+        "state": "NJ",
+        "years": 5,
+        "Average fills per utilizer": 56.36800000000001,
+        "Average gross drug cost per utilizer": 5683.2,
+        "predicted": 4758.471124941573
+      },
+      {
+        "state": "NM",
+        "years": 5,
+        "Average fills per utilizer": 49.222,
+        "Average gross drug cost per utilizer": 4076.4,
+        "predicted": 4180.1428945046455
+      },
+      {
+        "state": "NV",
+        "years": 5,
+        "Average fills per utilizer": 52.720000000000006,
+        "Average gross drug cost per utilizer": 4193.6,
+        "predicted": 4463.237234004838
+      },
+      {
+        "state": "NY",
+        "years": 5,
+        "Average fills per utilizer": 58.158,
+        "Average gross drug cost per utilizer": 6428.8,
+        "predicted": 4903.33643875099
+      },
+      {
+        "state": "OH",
+        "years": 5,
+        "Average fills per utilizer": 59.36,
+        "Average gross drug cost per utilizer": 4867.6,
+        "predicted": 5000.614710929158
+      },
+      {
+        "state": "OK",
+        "years": 5,
+        "Average fills per utilizer": 62.51800000000001,
+        "Average gross drug cost per utilizer": 5260.4,
+        "predicted": 5256.192733839852
+      },
+      {
+        "state": "OR",
+        "years": 5,
+        "Average fills per utilizer": 51.044,
+        "Average gross drug cost per utilizer": 3781.8,
+        "predicted": 4327.597979287192
+      },
+      {
+        "state": "PA",
+        "years": 5,
+        "Average fills per utilizer": 58.510000000000005,
+        "Average gross drug cost per utilizer": 5022.2,
+        "predicted": 4931.823919455413
+      },
+      {
+        "state": "RI",
+        "years": 5,
+        "Average fills per utilizer": 57.565999999999995,
+        "Average gross drug cost per utilizer": 4397.8,
+        "predicted": 4855.425675748099
+      },
+      {
+        "state": "SC",
+        "years": 5,
+        "Average fills per utilizer": 60.348,
+        "Average gross drug cost per utilizer": 5249,
+        "predicted": 5080.573889724524
+      },
+      {
+        "state": "SD",
+        "years": 5,
+        "Average fills per utilizer": 55.814,
+        "Average gross drug cost per utilizer": 4018.4,
+        "predicted": 4713.635714969272
+      },
+      {
+        "state": "TN",
+        "years": 5,
+        "Average fills per utilizer": 64.522,
+        "Average gross drug cost per utilizer": 5126.6,
+        "predicted": 5418.377141032071
+      },
+      {
+        "state": "TX",
+        "years": 5,
+        "Average fills per utilizer": 58.55,
+        "Average gross drug cost per utilizer": 4956,
+        "predicted": 4935.061133171824
+      },
+      {
+        "state": "UT",
+        "years": 5,
+        "Average fills per utilizer": 54.052,
+        "Average gross drug cost per utilizer": 3941,
+        "predicted": 4571.036450761342
+      },
+      {
+        "state": "VA",
+        "years": 5,
+        "Average fills per utilizer": 57.616,
+        "Average gross drug cost per utilizer": 4631,
+        "predicted": 4859.472192893613
+      },
+      {
+        "state": "VT",
+        "years": 5,
+        "Average fills per utilizer": 51.738,
+        "Average gross drug cost per utilizer": 4838,
+        "predicted": 4383.763637266933
+      },
+      {
+        "state": "WA",
+        "years": 5,
+        "Average fills per utilizer": 52.23199999999999,
+        "Average gross drug cost per utilizer": 4121.4,
+        "predicted": 4423.743226664616
+      },
+      {
+        "state": "WI",
+        "years": 5,
+        "Average fills per utilizer": 57.862,
+        "Average gross drug cost per utilizer": 4430.6,
+        "predicted": 4879.381057249545
+      },
+      {
+        "state": "WV",
+        "years": 5,
+        "Average fills per utilizer": 69.28200000000001,
+        "Average gross drug cost per utilizer": 5541.8,
+        "predicted": 5803.605573285049
+      },
+      {
+        "state": "WY",
+        "years": 5,
+        "Average fills per utilizer": 51.510000000000005,
+        "Average gross drug cost per utilizer": 4003.8,
+        "predicted": 4365.311519083388
+      }
+    ]
+  }
+}
