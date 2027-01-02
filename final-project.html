@@ -24,57 +24,75 @@
     
     <img src="Prescription_Photo.png" alt="Prescription Drug Photo">
 
-    <p class="lede">The United States struggles with high nationwide spending on prescription drugs. Prescription drugs are medications that can legally be dispensed with a valid order from a licensed healthcare practitioner. I was interested to visualise where spending is coming from: are patients using more prescription medications, or are costs of drugs themselves increasing? 
-
-I conducted an exploratory analysis of broad expenditure and purchasing trends from the U.S. Department of Health and Human Services (HHS) Agency for Healthcare Research and Quality (AHRQ), and state level analysis of Medicare and Medicaid utilization trends from the Centers for Medicare and Medicaid Services (CMS). 
+    <p>I conducted an exploratory analysis of broad expenditure and purchasing trends from the U.S. Department of Health and Human Services (HHS) Agency for Healthcare Research and Quality (AHRQ), and state level analysis of Medicare and Medicaid utilization trends from the Centers for Medicare and Medicaid Services (CMS). </p>
  </p>
     
     <!-- ================= Part 1: Spending ================= -->
     <section id="spending">
       <h2>Analysis of Prescription Drug Spending</h2>
 
-      <p> Setting the scene, I explored the difference in pharmaceutical spending between the United States and other OECD countries in 2024. The U.S. spends 30% more per person than the next highest country, Germany, and far outspends per person in comparison.
+      <p> I explored the difference in pharmaceutical spending in OECD countries. The U.S. far outspends per person in comparison.
 </p>
       <figure id="FinalChart0"></figure>
 
-      <p> What was making up these higher costs? Was the U.S. simply spending more, or using more? The AHRQ Medical Expenditure Panel Survey ascertains patterns of national household expenditures (in millions $) vs purchases (in thousands) adjusted for inflation in 2024 USD. For nearly all therapeutic types, purchasing has remained relatively steady, but expenditures have drastically increased. Antineoplastics (anti cancer) and metabolic agents (diabetes and weight management) were some of the top contributors to usage and expenditure increases.
-</p>
+     <p>Notes for replication: My Colab is available here: <a href="https://colab.research.google.com/drive/1XBAptVdByCSk_6pclF2CbJ9Peu48miK4?usp=sharing">Colab Notebook</a> 
       
+      <p> The AHRQ Medical Expenditure Panel Survey ascertains patterns of national household expenditures (in millions $) vs purchases (in thousands). In a 10-year period, therapeutic purchasing remained relatively steady, but expenditures drastically increased. 
+</p>
       <figure id="FinalChart1"></figure>
 
-      <p> To first explore and understand spending, I looked at data from the Agency for Healthcare Research and Quality (AHRQ) Medical Expenditure Panel Household Component Survey (MEPS-HC). Here, I visualize the patterns of household expenditures and purchases and adjusted for inflation, set in 2024 USD. For nearly all therapeutic types, purchasing has remained relatively steady, but expenditures have drastically increased. I have also marked COVID-19 in 2020, but note that it does not appear to play a significant role in the overall trends observed.</p>
+      <p> Notes for replication: My colab is available here: <a href="https://colab.research.google.com/drive/1O-oRb7ZRd1QXO5z74XwMyJuhA2SS4f6q?usp=sharing">Colab Notebook</a> This combined two data sets. AHRQ does not have an API, so data needed to be downloaded and used offline. This was also nominal only data, so I needed to adjust values for inflation and set to 2024. One of the therapeutics (Antihyperlipidemics) was not used as the values stopped appearing after 2019, and some of the expenditure estimates for antineoplastics and alternative medicine was flagged as unreliable in 2016, 2019, and 2020. The MEPS data itself also notes that estimated values for insulin glargine and metabolic agents are slightly higher and estimated values of albuterol and respiratory agents are slightly lower for the years 2020 and 2021.</p>
 
     <!-- ================= Part 2: Usage ================= --> 
     <section id="usage">
      <h2>Analysis of Prescription Drug Usage</h2></p>
 
-     <p> This initial exploration saw trends towards increasing costs/prices, but usage trends needed to be explored more.</p>
-
-     <p> I isolated purchasing trends by household within a 95% confidence band.</p>
+     <p> Below are purchasing trends by households within a 95% confidence band.</p>
      <figure id="FinalChart2"></figure>
 
-     <p> The MEPS is a more broad survey of health expenditure information. I then looked to state by state data to see any differing trends by states. I looked at Medicaid, the federal-state program to provide free or low-cost health coverage to individuals with limited income and resources to see state level trends of prescription fills. The slider of data from 2020 to 2024 sees an interesting trend of decrease in fills from 2021 - 2023, and bounce to 2020 levels in 2024. This difference is likely due to increased enrollment in Medicaid during the COVID-19 pandemic, and decrease during Medicaid unwinding following the end of the Public Health Emergency Declaration in 2023. I thought of 2021 - 2023 as a shock period, where 2024 indicates relatively stable fills per enrollee compared to 2020, which is similar to what the MEPS data indicates.</p>
-
+     <p> To look further at state trends in public health coverage, I first explored Medicaid prescription fills by enrollee. The 2020 - 2024 range sees a decrease in fills from 2021 - 2023, and similar levels in 2020 and 2024. This difference is likely due to increased enrollment in Medicaid during the COVID-19 pandemic, and decrease following the end of the Public Health Emergency in 2023. 2021 - 2023 as such is considered a shock, where 2024 indicates relatively stable fills per enrollee compared to 2020, which is similar to what the MEPS data indicates.</p>
      <figure id="FinalChart3"></figure>
 
-     <p> Next, I looked at the state by state trends for Medicare Part D. Medicare is the federal health program for individuals 65 and over and under 65 with long-term disability. Prescription drug coverage in Medicare is administered under Part D. This looks at the average number of 30-day fills for each Part D utilizer. This slider data from 2020 - 2024 showed a consistent trend in increasing the number of prescription fills per utilizer. It’s important to note here that average fills per utilizer are used to not misrepresent state utilization. California for example, has 5.3 million users, but 54 average fills, while a state like Indiana has 1 million users, but higher average fills of 65.5, showing higher density. </p>
+     <p> Notes for Replication: My Colab is here: <a href="https://colab.research.google.com/drive/1jEar46L8Dn7SqpIlmwgyFHsymx2QopSf?usp=sharing">Colab Notebook</a>. I needed to calculate the average fill per enrollee, so I used not only prescription fill data, but Medicaid’s data on monthly enrollment numbers. Values for U.S. territories were also included, so I limited this to only the 50 states and DC for analysis purposes.</p>
 
+     <p> Next, I looked at state trends for Medicare Part D for the average number of 30-day fills for each utilizer. This slider data from 2020 - 2024 showed a consistent increase in the number of prescription fills per utilizer. It’s important to note that average fills per utilizer are used to not misrepresent state utilization. California for example, has 5.3 million users, but 54 average fills, while Indiana has fewer users, but higher average fills, showing higher concentration. </p>
      <figure id="FinalChart4"></figure>
 
-     <p> This exploration showed relatively stable, with slight increases across years of prescription drug usage and purchasing, but an increase in expenditures. This might suggest costs per prescription drug are increasing at a higher level, especially for certain therapeutics. The visualisation also indicates an interesting regional divide to explore if certain regions are disproportionately using and spending on prescriptions.</p>
+     <p> Notes for replication: My Google Colab is here: <a href="https://colab.research.google.com/drive/1prvYKl3QRcjksuH_0L0HVb2epWoU1cry?usp=sharing">Colab Notebook</a> Medicare Part D data is not kept with an API, so I needed to download data sets here: https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-service-type-reports/cms-program-statistics-medicare-part-d . I cleaned the data and calculated this with utilizers, or those who are actually using their Medicare Part D plan. Like Medicaid data, values for U.S. territories were also included, and I limited to only 50 states and DC for consistency.
+ </p>
 
     <!-- ================= Part 3: Analysis and Implications ================= -->
      <section id="analysis">
      <h2>Analysis and Implications for Future Work </h2>
+
+     <p> This exploration showed relatively stable increases of prescription drug usage and purchasing, but a high increase in gross costs. This might suggest costs per drug are increasing, especially for certain therapeutics. Antineoplastics (anti cancer) and metabolic agents (diabetes and weight management) were some of the top contributors to usage and expenditure increases seen earlier. The visualisation also indicates a potential regional divide in prescription spending and usage.</p>
+    
      <figure id="FinalChart5"></figure>
 
+     <p> Notes for replication: My Google Colab is here: <a href="https://colab.research.google.com/drive/1dUG8jtNbuocOkrY0AfuhrAbIpHwWdB1i?usp=sharing">Colab Notebook</a> This was divided regionally based on the U.S. Census Bureau’s definition of regional differences. I needed to also find the total fills per state to size the bubbles, and divided average fills and drug costs by utilizer.</p>
+
+     <p> Medicare Part D data is visualised by: regional division, total fills of each state, and plotted against average fills per utilizer and average gross drug costs per utilizer from 2020 - 2024. Broadly, Southern and Midwestern states have higher fills per utilizer, while northeastern states have higher average costs. In 2020, Median costs per utilizer were below $4,500, at approximately 57 average fills, but by 2024 saw an approximate 22% increase in costs, but only 5% increase in utilizers.</p>
      <figure id="FinalChart6"></figure>
+
+     <p> My Google Colab is here: <a href="https://colab.research.google.com/drive/1cDLcemAAB5H_UoQsjYTk2AwH8jyw-9Oe?usp=sharing">Colab Notebook</a> These are concerning cost trends. Fitting these values to a regression, each average drug fill is associated with an average gross cost of $75.37 dollars per utilizer. This is just a prediction, and most states do not follow this exact pattern. </p>
+
+</p>
+
+<!-- ================= Part 4: Conclusion ================= --> 
+     <section id="conclusion">
+     <h2>Conclusion</h2>
+    <p> The analysis shows that the cost of prescription medication in the U.S. is increasing at a staggering rate while usage remains relatively stable. This also shows that individuals that use the most, and potentially most impacted, are in the Southern part of the U.S. and those using anti-cancer and metabolic therapeutics.
+
+    <p> There are limitations. These are associations that higher drug utilization corresponds to higher costs, not cause. The chart above indicates state differences for evaluation, such as New York, which had a median drug fill level, yet has some highest costs per utilizer. As well, there might be inherent state level differences, prescription of generic or brand name therapeutics, quality of state level care, and different abilities for states to handle cost burdens, such as California being one of the largest states by population and utilizers, but comparatively lower average drug costs. Further analysis should take these into consideration. </p>
+
+    <p> While there is further analysis to be done, the data clearly conveys that Americans are not substantially increasing prescription medication usage, but costs are skyrocketing. For Medicare, this might be used as a benchmark to assess future policy. The 2022 Inflation Reduction Act allowed CMS to negotiate prices with drug manufacturers for certain medications, with the first round of negotiated prices taking effect January 1, 2026. Data is not yet available on the real gross cost and utilization impacts, but are expected to save $1.5 billion. This should be assessed, and understood if this does decrease prescription drug expenditures. This project will provide a replicable framework to continue assessment.
+</p>
+   </section>
 
      <!-- ================= Data & Approach ================= -->
       <h2>Data & Approach</h2>
-      <p>This project uses publicly available data on prescription drug and pharmaceutical spending and usage in the United States via the Organisation for Economic Co-operation and Development (OECD), Agency for Healthcare Research and Quality (AHRQ) Medical Expenditure Panel Household Component Survey (MEPS-HC), Centers for Disease Control and Prevention (CDC), and Centers for Medicare and Medicaid Services (CMS).</p>
+      <p>This project uses publicly available data on prescription drug and pharmaceutical spending and usage in the United States via the Organisation for Economic Co-operation and Development (OECD), Agency for Healthcare Research and Quality (AHRQ) Medical Expenditure Panel Household Component Survey (MEPS-HC), and Centers for Medicare and Medicaid Services (CMS). Note: Generative AI (Claude AI) was used to assist in coding, data retrieval, debugging, and code cleaning.</p>
     </section>
-
 
 
     <!-- Below are my project visualisations: -->
